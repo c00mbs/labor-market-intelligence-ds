@@ -81,6 +81,18 @@ data/             sample_jobs.jsonl (25 fictional labeled postings)
 config/           default.json — every hyperparameter in one place
 ```
 
+## Job relevance ranking + triples
+
+`job_relevance.py` ranks postings for a candidate skill profile as a
+stated blend -- TF-IDF text cosine + labelled-skill coverage -- returning
+both components and matched/missing skills per posting, so every rank is
+explainable. Grading uses relevance triples mined from the fictional
+labels (relevant = shares the profile's skills; distractor = different
+category, no shared labelled skill). Measured (300 fictional postings,
+100 triples): triple accuracy 0.970, mean margin 0.368. Ranking
+mechanics on fictional data only; a relevance score is never a claim
+about a person.
+
 ## Honest limits (read before quoting any number)
 
 Template-generated text is far more separable than real postings, which is

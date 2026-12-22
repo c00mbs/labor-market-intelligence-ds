@@ -3,6 +3,9 @@
 All notable changes to this project are documented here.
 Format follows Keep a Changelog; versions follow Semantic Versioning.
 
+## Unreleased
+- Job relevance ranking (`job_relevance.py`): explainable text+skill blend, relevance-triple mining/evaluation, ranking metrics.
+
 ## [1.0.0] - 2026-12-22
 ### Added
 - Ingestion with field validation, salary parsing, and quarantine receipts.
