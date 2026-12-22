@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "labor-market-intelligence-ds"
+version = "1.0.0"
+description = "Job-market intelligence: verified postings, skill extraction, salary intervals, fake-job detection, demand forecasting. Stdlib Python from scratch on fictional labeled data."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Stephanie Coombs" }]
+keywords = ["data-science", "nlp", "machine-learning", "labor-market", "conformal-prediction"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+lmi = "lmi.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

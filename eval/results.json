@@ -1,0 +1,885 @@
+{
+  "category_classification": {
+    "accuracy": 1.0,
+    "example_explanation": {
+      "evidence_terms": [
+        {
+          "contribution": 0.4425,
+          "term": "software"
+        },
+        {
+          "contribution": 0.4425,
+          "term": "software engineer"
+        },
+        {
+          "contribution": 0.2151,
+          "term": "build without"
+        },
+        {
+          "contribution": 0.2151,
+          "term": "design interfaces"
+        },
+        {
+          "contribution": 0.2151,
+          "term": "interfaces"
+        },
+        {
+          "contribution": 0.2151,
+          "term": "interfaces other"
+        }
+      ],
+      "predicted": "engineering",
+      "probability": 0.9999,
+      "runner_up": "data_science"
+    },
+    "macro_f1": 1.0,
+    "model": "TF-IDF (uni+bigram, sublinear) + Multinomial Naive Bayes",
+    "per_class_f1": {
+      "data_science": 1.0,
+      "engineering": 1.0,
+      "operations": 1.0,
+      "people": 1.0,
+      "product": 1.0
+    },
+    "test_n": 240,
+    "top_terms_per_class": {
+      "data_science": [
+        "machine",
+        "machine learning",
+        "data scientist",
+        "scientist",
+        "data",
+        "design experiments"
+      ],
+      "engineering": [
+        "networks",
+        "neural",
+        "neural networks",
+        "engineer",
+        "software",
+        "software engineer"
+      ],
+      "operations": [
+        "loss",
+        "loss prevention",
+        "prevention",
+        "store",
+        "general",
+        "general manager"
+      ],
+      "people": [
+        "recruiting",
+        "hiring managers",
+        "managers",
+        "managers structured",
+        "partner hiring",
+        "structured"
+      ],
+      "product": [
+        "do",
+        "product manager",
+        "evidence revenue",
+        "grounded",
+        "grounded user",
+        "math"
+      ]
+    },
+    "train_n": 720,
+    "vocabulary_size": 2602,
+    "weighted_f1": 1.0
+  },
+  "category_forecasts": {
+    "data_science": {
+      "method": "autoregressive",
+      "next_14d_total": 16.0,
+      "prior_7d_mean": 1.0,
+      "recent_7d_mean": 1.29
+    },
+    "engineering": {
+      "method": "autoregressive",
+      "next_14d_total": 14.4,
+      "prior_7d_mean": 1.29,
+      "recent_7d_mean": 1.0
+    },
+    "operations": {
+      "method": "autoregressive",
+      "next_14d_total": 15.6,
+      "prior_7d_mean": 1.29,
+      "recent_7d_mean": 1.43
+    },
+    "people": {
+      "method": "autoregressive",
+      "next_14d_total": 17.7,
+      "prior_7d_mean": 0.57,
+      "recent_7d_mean": 2.14
+    },
+    "product": {
+      "method": "autoregressive",
+      "next_14d_total": 14.3,
+      "prior_7d_mean": 0.71,
+      "recent_7d_mean": 1.43
+    }
+  },
+  "dataset": {
+    "ingest_accepted": 1200,
+    "ingest_quarantined": 0,
+    "kind": "fictional, template-generated, labeled by construction",
+    "n_generated": 1200,
+    "provenance": {
+      "categories": {
+        "data_science": 224,
+        "engineering": 191,
+        "operations": 233,
+        "people": 338,
+        "product": 214
+      },
+      "n_jobs": 1200,
+      "posted_day_range": [
+        0,
+        179
+      ],
+      "remote_share": 0.3008,
+      "sources": {
+        "aggregator-x": 99,
+        "company-site": 246,
+        "fictional-board": 536,
+        "partner-feed": 319
+      },
+      "with_salary": 1200
+    },
+    "salary_by_category": {
+      "data_science": {
+        "mean_usd": 141985,
+        "median_usd": 142000,
+        "n": 195,
+        "p25_usd": 123000,
+        "p75_usd": 158500
+      },
+      "engineering": {
+        "mean_usd": 158591,
+        "median_usd": 159000,
+        "n": 176,
+        "p25_usd": 139000,
+        "p75_usd": 174500
+      },
+      "operations": {
+        "mean_usd": 117184,
+        "median_usd": 116000,
+        "n": 190,
+        "p25_usd": 100500,
+        "p75_usd": 131500
+      },
+      "people": {
+        "mean_usd": 101322,
+        "median_usd": 98000,
+        "n": 213,
+        "p25_usd": 86500,
+        "p75_usd": 115000
+      },
+      "product": {
+        "mean_usd": 146586,
+        "median_usd": 145500,
+        "n": 186,
+        "p25_usd": 130000,
+        "p75_usd": 163000
+      }
+    },
+    "seed": 42
+  },
+  "deduplication": {
+    "duplicate_rate": 0.1592,
+    "n_canonical": 1009,
+    "n_duplicate_postings": 191,
+    "n_input": 1200,
+    "pairs_compared": 33110
+  },
+  "deduplication_evaluation": {
+    "pairwise_f1": 0.7912,
+    "pairwise_precision": 0.6545,
+    "pairwise_recall": 1.0,
+    "predicted_pairs": 220,
+    "truth_pairs": 144
+  },
+  "demand_forecast": {
+    "backtest": {
+      "best_by_mae": "autoregressive",
+      "horizon_days": 14,
+      "methods": {
+        "autoregressive": {
+          "mae": 2.5455,
+          "mape": 0.5426,
+          "rmse": 3.1075
+        },
+        "holt_winters": {
+          "mae": 3.4239,
+          "mape": 0.6958,
+          "rmse": 4.0767
+        },
+        "seasonal_naive": {
+          "mae": 3.0179,
+          "mape": 0.6306,
+          "rmse": 3.9048
+        }
+      },
+      "origins": 4
+    },
+    "horizon_days": 28,
+    "lower_approx_80": [
+      0.43,
+      1.19,
+      2.19,
+      5.75,
+      3.74,
+      2.35,
+      1.69,
+      1.11,
+      1.93,
+      2.88,
+      5.0,
+      4.2,
+      2.66,
+      1.63,
+      1.12,
+      1.68,
+      2.42,
+      4.02,
+      3.49,
+      2.6,
+      1.75,
+      1.43,
+      1.86,
+      2.48,
+      3.55,
+      3.32,
+      2.61,
+      1.84
+    ],
+    "method": "autoregressive",
+    "point_forecast": [
+      3.68,
+      4.45,
+      5.45,
+      9.01,
+      7.0,
+      5.61,
+      4.95,
+      4.36,
+      5.18,
+      6.14,
+      8.26,
+      7.46,
+      5.92,
+      4.88,
+      4.38,
+      4.94,
+      5.68,
+      7.28,
+      6.75,
+      5.85,
+      5.01,
+      4.69,
+      5.12,
+      5.74,
+      6.81,
+      6.58,
+      5.87,
+      5.1
+    ],
+    "prior_7d_mean": 4.86,
+    "recent_7d_mean": 7.29,
+    "upper_approx_80": [
+      6.94,
+      7.7,
+      8.7,
+      12.27,
+      10.26,
+      8.87,
+      8.2,
+      7.62,
+      8.44,
+      9.4,
+      11.52,
+      10.72,
+      9.18,
+      8.14,
+      7.63,
+      8.2,
+      8.93,
+      10.54,
+      10.01,
+      9.11,
+      8.26,
+      7.94,
+      8.37,
+      9.0,
+      10.07,
+      9.84,
+      9.12,
+      8.36
+    ]
+  },
+  "fairness_slices": {
+    "category_by_region": {
+      "accuracy_gap_max_min": 0.0,
+      "slices": {
+        "midwest": {
+          "accuracy": 1.0,
+          "n": 31,
+          "positive_rate_pred": 0.2903,
+          "positive_rate_true": 0.2903
+        },
+        "northeast": {
+          "accuracy": 1.0,
+          "n": 71,
+          "positive_rate_pred": 0.2535,
+          "positive_rate_true": 0.2535
+        },
+        "remote": {
+          "accuracy": 1.0,
+          "n": 60,
+          "positive_rate_pred": 0.15,
+          "positive_rate_true": 0.15
+        },
+        "south/other": {
+          "accuracy": 1.0,
+          "n": 14,
+          "positive_rate_pred": 0.1429,
+          "positive_rate_true": 0.1429
+        },
+        "west": {
+          "accuracy": 1.0,
+          "n": 64,
+          "positive_rate_pred": 0.1719,
+          "positive_rate_true": 0.1719
+        }
+      },
+      "worst_slice_accuracy": 1.0
+    },
+    "category_by_remote": {
+      "accuracy_gap_max_min": 0.0,
+      "slices": {
+        "on-site": {
+          "accuracy": 1.0,
+          "n": 180,
+          "positive_rate_pred": 0.2222,
+          "positive_rate_true": 0.2222
+        },
+        "remote": {
+          "accuracy": 1.0,
+          "n": 60,
+          "positive_rate_pred": 0.15,
+          "positive_rate_true": 0.15
+        }
+      },
+      "worst_slice_accuracy": 1.0
+    },
+    "fake_detection_by_seniority": {
+      "accuracy_gap_max_min": 0.0,
+      "slices": {
+        "entry": {
+          "accuracy": 1.0,
+          "n": 42,
+          "positive_rate_pred": 0.3571,
+          "positive_rate_true": 0.3571
+        },
+        "executive": {
+          "accuracy": 1.0,
+          "n": 12,
+          "positive_rate_pred": 0.0,
+          "positive_rate_true": 0.0
+        },
+        "junior": {
+          "accuracy": 1.0,
+          "n": 36,
+          "positive_rate_pred": 0.0,
+          "positive_rate_true": 0.0
+        },
+        "lead": {
+          "accuracy": 1.0,
+          "n": 50,
+          "positive_rate_pred": 0.0,
+          "positive_rate_true": 0.0
+        },
+        "mid": {
+          "accuracy": 1.0,
+          "n": 98,
+          "positive_rate_pred": 0.0,
+          "positive_rate_true": 0.0
+        },
+        "senior": {
+          "accuracy": 1.0,
+          "n": 65,
+          "positive_rate_pred": 0.0,
+          "positive_rate_true": 0.0
+        }
+      },
+      "worst_slice_accuracy": 1.0
+    },
+    "fake_detection_by_source": {
+      "accuracy_gap_max_min": 0.0,
+      "slices": {
+        "aggregator-x": {
+          "n": 3,
+          "note": "below minimum slice size"
+        },
+        "company-site": {
+          "accuracy": 1.0,
+          "n": 61,
+          "positive_rate_pred": 0.0,
+          "positive_rate_true": 0.0
+        },
+        "fictional-board": {
+          "accuracy": 1.0,
+          "n": 150,
+          "positive_rate_pred": 0.0,
+          "positive_rate_true": 0.0
+        },
+        "partner-feed": {
+          "accuracy": 1.0,
+          "n": 89,
+          "positive_rate_pred": 0.1348,
+          "positive_rate_true": 0.1348
+        }
+      },
+      "worst_slice_accuracy": 1.0
+    },
+    "note": "Slices are operational (remote/region/seniority/source). No protected attributes are inferred or used.",
+    "salary_by_region": {
+      "mae_gap_max_min_usd": 4288,
+      "slices": {
+        "midwest": {
+          "mae_usd": 6365,
+          "mean_signed_error_usd": 2433,
+          "n": 24
+        },
+        "northeast": {
+          "mae_usd": 7144,
+          "mean_signed_error_usd": 1510,
+          "n": 51
+        },
+        "remote": {
+          "mae_usd": 5843,
+          "mean_signed_error_usd": -1648,
+          "n": 46
+        },
+        "south/other": {
+          "mae_usd": 3941,
+          "mean_signed_error_usd": -118,
+          "n": 17
+        },
+        "west": {
+          "mae_usd": 8229,
+          "mean_signed_error_usd": -2367,
+          "n": 54
+        }
+      }
+    },
+    "salary_by_seniority": {
+      "mae_gap_max_min_usd": 5841,
+      "slices": {
+        "entry": {
+          "mae_usd": 6127,
+          "mean_signed_error_usd": -5181,
+          "n": 11
+        },
+        "executive": {
+          "mae_usd": 10661,
+          "mean_signed_error_usd": -9753,
+          "n": 8
+        },
+        "junior": {
+          "mae_usd": 4820,
+          "mean_signed_error_usd": -1020,
+          "n": 28
+        },
+        "lead": {
+          "mae_usd": 6777,
+          "mean_signed_error_usd": -1062,
+          "n": 20
+        },
+        "mid": {
+          "mae_usd": 7106,
+          "mean_signed_error_usd": 3195,
+          "n": 64
+        },
+        "senior": {
+          "mae_usd": 6874,
+          "mean_signed_error_usd": -1475,
+          "n": 61
+        }
+      }
+    }
+  },
+  "fake_detection": {
+    "accuracy": 1.0,
+    "coefficients": [
+      {
+        "feature": "company_mentioned",
+        "odds_ratio_per_sd": 0.7189,
+        "weight": -0.33
+      },
+      {
+        "feature": "off_platform_apply",
+        "odds_ratio_per_sd": 1.3904,
+        "weight": 0.3296
+      },
+      {
+        "feature": "free_mail_contact",
+        "odds_ratio_per_sd": 1.3892,
+        "weight": 0.3287
+      },
+      {
+        "feature": "exclamation_count",
+        "odds_ratio_per_sd": 1.3853,
+        "weight": 0.3259
+      },
+      {
+        "feature": "scam_phrase_count",
+        "odds_ratio_per_sd": 1.3833,
+        "weight": 0.3244
+      },
+      {
+        "feature": "vague_duty_count",
+        "odds_ratio_per_sd": 1.3755,
+        "weight": 0.3188
+      },
+      {
+        "feature": "urgency_count",
+        "odds_ratio_per_sd": 1.3522,
+        "weight": 0.3017
+      },
+      {
+        "feature": "desc_words",
+        "odds_ratio_per_sd": 0.7462,
+        "weight": -0.2927
+      },
+      {
+        "feature": "caps_ratio",
+        "odds_ratio_per_sd": 1.2632,
+        "weight": 0.2336
+      },
+      {
+        "feature": "salary_over_200k",
+        "odds_ratio_per_sd": 1.1886,
+        "weight": 0.1728
+      },
+      {
+        "feature": "unique_token_ratio",
+        "odds_ratio_per_sd": 1.1439,
+        "weight": 0.1344
+      },
+      {
+        "feature": "remote",
+        "odds_ratio_per_sd": 1.05,
+        "weight": 0.0488
+      },
+      {
+        "feature": "missing_contact",
+        "odds_ratio_per_sd": 1.001,
+        "weight": 0.001
+      },
+      {
+        "feature": "salary_missing",
+        "odds_ratio_per_sd": 0.9996,
+        "weight": -0.0004
+      }
+    ],
+    "fake_f1": 1.0,
+    "fake_precision": 1.0,
+    "fake_recall": 1.0,
+    "log_loss": 0.017,
+    "n": 303,
+    "n_fake_labeled": 15,
+    "roc_auc": 1.0
+  },
+  "salary_coefficients": [
+    {
+      "effect_per_sd_usd": 21470,
+      "feature": "seniority_level"
+    },
+    {
+      "effect_per_sd_usd": -12088,
+      "feature": "cat:people"
+    },
+    {
+      "effect_per_sd_usd": 8718,
+      "feature": "cat:engineering"
+    },
+    {
+      "effect_per_sd_usd": 5730,
+      "feature": "cat:product"
+    },
+    {
+      "effect_per_sd_usd": -5178,
+      "feature": "cat:operations"
+    },
+    {
+      "effect_per_sd_usd": 4042,
+      "feature": "cat:data_science"
+    },
+    {
+      "effect_per_sd_usd": 2231,
+      "feature": "remote"
+    },
+    {
+      "effect_per_sd_usd": 2013,
+      "feature": "n_skills"
+    },
+    {
+      "effect_per_sd_usd": -1708,
+      "feature": "family:operations"
+    },
+    {
+      "effect_per_sd_usd": 1668,
+      "feature": "high_cost_location"
+    }
+  ],
+  "salary_conformal": {
+    "conformal_target_coverage": 0.9,
+    "empirical_coverage": 0.8906,
+    "mae": 6756.6303,
+    "mape": 0.0543,
+    "mean_interval_width_usd": 25190,
+    "n": 192,
+    "r2": 0.9243,
+    "radius_usd": 12595,
+    "rmse": 8468.9902
+  },
+  "skill_demand_top12": [
+    {
+      "family": "leadership",
+      "postings": 393,
+      "share": 0.4094,
+      "skill": "project management"
+    },
+    {
+      "family": "leadership",
+      "postings": 379,
+      "share": 0.3948,
+      "skill": "communication"
+    },
+    {
+      "family": "tools",
+      "postings": 360,
+      "share": 0.375,
+      "skill": "excel"
+    },
+    {
+      "family": "data",
+      "postings": 329,
+      "share": 0.3427,
+      "skill": "sql"
+    },
+    {
+      "family": "operations",
+      "postings": 303,
+      "share": 0.3156,
+      "skill": "customer experience"
+    },
+    {
+      "family": "leadership",
+      "postings": 249,
+      "share": 0.2594,
+      "skill": "team leadership"
+    },
+    {
+      "family": "data",
+      "postings": 214,
+      "share": 0.2229,
+      "skill": "experimentation"
+    },
+    {
+      "family": "data",
+      "postings": 204,
+      "share": 0.2125,
+      "skill": "forecasting"
+    },
+    {
+      "family": "data",
+      "postings": 203,
+      "share": 0.2115,
+      "skill": "data visualization"
+    },
+    {
+      "family": "data",
+      "postings": 191,
+      "share": 0.199,
+      "skill": "statistics"
+    },
+    {
+      "family": "programming",
+      "postings": 183,
+      "share": 0.1906,
+      "skill": "python"
+    },
+    {
+      "family": "people",
+      "postings": 168,
+      "share": 0.175,
+      "skill": "recruiting"
+    }
+  ],
+  "skill_extraction": {
+    "f1": 0.9745,
+    "fn": 0,
+    "fp": 226,
+    "precision": 0.9503,
+    "recall": 1.0,
+    "tp": 4324
+  },
+  "unsupervised_outliers": {
+    "top10": [
+      {
+        "flags": [
+          "contact is a free-mail address, not a company domain",
+          "5 known scam phrase(s) present",
+          "repeated urgency pressure",
+          "excessive exclamation marks",
+          "salary implausibly high for stated seniority",
+          "company never named in description",
+          "apply link leaves the platform to an unrelated domain",
+          "description too thin to verify the role"
+        ],
+        "is_fake_labeled": true,
+        "job_id": "fake-00008",
+        "outlier_distance": 15.283
+      },
+      {
+        "flags": [
+          "contact is a free-mail address, not a company domain",
+          "5 known scam phrase(s) present",
+          "repeated urgency pressure",
+          "excessive exclamation marks",
+          "salary implausibly high for stated seniority",
+          "company never named in description",
+          "apply link leaves the platform to an unrelated domain",
+          "description too thin to verify the role"
+        ],
+        "is_fake_labeled": true,
+        "job_id": "fake-00010",
+        "outlier_distance": 15.283
+      },
+      {
+        "flags": [
+          "contact is a free-mail address, not a company domain",
+          "5 known scam phrase(s) present",
+          "repeated urgency pressure",
+          "excessive exclamation marks",
+          "salary implausibly high for stated seniority",
+          "company never named in description",
+          "apply link leaves the platform to an unrelated domain",
+          "description too thin to verify the role"
+        ],
+        "is_fake_labeled": true,
+        "job_id": "fake-00013",
+        "outlier_distance": 15.283
+      },
+      {
+        "flags": [
+          "contact is a free-mail address, not a company domain",
+          "5 known scam phrase(s) present",
+          "repeated urgency pressure",
+          "excessive exclamation marks",
+          "salary implausibly high for stated seniority",
+          "company never named in description",
+          "apply link leaves the platform to an unrelated domain",
+          "description too thin to verify the role"
+        ],
+        "is_fake_labeled": true,
+        "job_id": "fake-00023",
+        "outlier_distance": 15.283
+      },
+      {
+        "flags": [
+          "contact is a free-mail address, not a company domain",
+          "5 known scam phrase(s) present",
+          "repeated urgency pressure",
+          "excessive exclamation marks",
+          "salary implausibly high for stated seniority",
+          "company never named in description",
+          "apply link leaves the platform to an unrelated domain",
+          "description too thin to verify the role"
+        ],
+        "is_fake_labeled": true,
+        "job_id": "fake-00024",
+        "outlier_distance": 15.283
+      },
+      {
+        "flags": [
+          "contact is a free-mail address, not a company domain",
+          "5 known scam phrase(s) present",
+          "repeated urgency pressure",
+          "excessive exclamation marks",
+          "salary implausibly high for stated seniority",
+          "company never named in description",
+          "apply link leaves the platform to an unrelated domain",
+          "description too thin to verify the role"
+        ],
+        "is_fake_labeled": true,
+        "job_id": "fake-00038",
+        "outlier_distance": 15.283
+      },
+      {
+        "flags": [
+          "contact is a free-mail address, not a company domain",
+          "5 known scam phrase(s) present",
+          "repeated urgency pressure",
+          "excessive exclamation marks",
+          "salary implausibly high for stated seniority",
+          "company never named in description",
+          "apply link leaves the platform to an unrelated domain",
+          "description too thin to verify the role"
+        ],
+        "is_fake_labeled": true,
+        "job_id": "fake-00043",
+        "outlier_distance": 15.283
+      },
+      {
+        "flags": [
+          "contact is a free-mail address, not a company domain",
+          "5 known scam phrase(s) present",
+          "repeated urgency pressure",
+          "excessive exclamation marks",
+          "salary implausibly high for stated seniority",
+          "company never named in description",
+          "apply link leaves the platform to an unrelated domain",
+          "description too thin to verify the role"
+        ],
+        "is_fake_labeled": true,
+        "job_id": "fake-00056",
+        "outlier_distance": 15.283
+      },
+      {
+        "flags": [
+          "contact is a free-mail address, not a company domain",
+          "5 known scam phrase(s) present",
+          "repeated urgency pressure",
+          "excessive exclamation marks",
+          "salary implausibly high for stated seniority",
+          "company never named in description",
+          "apply link leaves the platform to an unrelated domain",
+          "description too thin to verify the role"
+        ],
+        "is_fake_labeled": true,
+        "job_id": "fake-00063",
+        "outlier_distance": 15.283
+      },
+      {
+        "flags": [
+          "contact is a free-mail address, not a company domain",
+          "5 known scam phrase(s) present",
+          "repeated urgency pressure",
+          "excessive exclamation marks",
+          "salary implausibly high for stated seniority",
+          "company never named in description",
+          "apply link leaves the platform to an unrelated domain",
+          "description too thin to verify the role"
+        ],
+        "is_fake_labeled": true,
+        "job_id": "fake-00065",
+        "outlier_distance": 15.283
+      }
+    ],
+    "top10_fake_share": 1.0
+  }
+}
