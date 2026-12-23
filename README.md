@@ -111,5 +111,5 @@ of Beecome, building proof-of-work career infrastructure. This project is
 the analytical companion to that mission: *people are what they do, and the
 market should be able to prove what it posted.*
 
-MIT licensed. See [CONTRIBUTING.md](CONTRIBUTING.md) and
+Proprietary — versions released on or before December 23, 2026 were MIT-licensed (copies lawfully obtained remain under MIT); all later versions, builds, and add-ons are proprietary. See [LICENSE](LICENSE), [CONTRIBUTING.md](CONTRIBUTING.md) and
 [SECURITY.md](SECURITY.md).
